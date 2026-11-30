@@ -7,7 +7,7 @@
 원하는 식단을 선택하고, **장보기 목록**을 확인해 요리해봐요!
 
 ![mealgram 메인](docs/images/main.png)
-![개발기간](https://img.shields.io/badge/개발기간-2026.09.14_~_11.20-3e7b39?style=flat-square&labelColor=222222)
+![개발기간](https://img.shields.io/badge/개발기간-2026.09.14_~_11.25-3e7b39?style=flat-square&labelColor=222222)
 
 <br>
 
@@ -15,7 +15,7 @@
 
 [![서비스](https://img.shields.io/badge/서비스-mealgram.site-3e7b39?style=for-the-badge&labelColor=222222)](https://mealgram.site)
 [![API 문서](https://img.shields.io/badge/API%20문서-Swagger-2e9e5b?style=for-the-badge&labelColor=222222)](https://mealgram.site/swagger-ui.html)
-[![CI](https://img.shields.io/github/actions/workflow/status/hg-proj/mealgram/ci.yml?branch=dev&style=for-the-badge&label=CI&labelColor=222222)](https://github.com/hg-proj/mealgram/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/hg-proj/mealgram/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=222222)](https://github.com/hg-proj/mealgram/actions/workflows/ci.yml)
 <br>
 
 [![GitHub](https://img.shields.io/badge/개발자-박한결-3e7b39?style=for-the-badge&logo=github&logoColor=white&labelColor=222222)](https://github.com/1gyeolpark)
@@ -50,7 +50,7 @@
 
 ### 메인
 
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/01-main.mp4" controls muted playsinline width="100%"></video>
+https://github.com/user-attachments/assets/304604d6-838c-407c-89c6-a1a6c47509a5
 
 - 내 재료로 추천받기, 빠르게 추천받기 두 패널
 - 빠른 추천 팝업에서 목표만 골라 바로 추천 가능
@@ -61,7 +61,7 @@
 
 ### 회원가입, 로그인
 
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/02-signup-login.mp4" controls muted playsinline width="100%"></video>
+https://github.com/user-attachments/assets/6dc35b7a-fc94-43ed-8601-96ddf8d3dd1b
 
 - 이메일 인증번호 확인 후 가입
 - 신체 정보는 선택 입력
@@ -70,7 +70,8 @@
 <br>
 
 ### 비밀번호 찾기
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/03-forgot-password.mp4" controls muted playsinline width="100%"></video>
+
+https://github.com/user-attachments/assets/f2bad3bc-13df-47de-aa93-a50c23a01c34
 
 - 이메일 입력해 인증번호 확인
 - 새 비밀번호 설정
@@ -79,7 +80,7 @@
 
 ### 식단 추천, 내 식단
 
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/04-meal-flow.mp4" controls muted playsinline width="100%"></video>
+https://github.com/user-attachments/assets/49a35b6f-6395-45bc-9df9-1b98a2e1ff3b
 
 - 신체 정보(선택), 목표, 재료 3단계 입력
 - 추천 식단 3개 확인, 상세에서 요리별 분량과 열량, 영양 비율 확인
@@ -91,7 +92,7 @@
 
 ### 마이페이지
 
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/05-mypage.mp4" controls muted playsinline width="100%"></video>
+https://github.com/user-attachments/assets/86c6ce70-5f87-4f93-b422-771106424d46
 
 - 내 정보, 신체정보 확인과 수정
 - 내 재료 저장
@@ -101,7 +102,7 @@
 
 ### 모바일
 
-<video src="https://github.com/hg-proj/mealgram/raw/dev/docs/videos/06-mobile.mp4" controls muted playsinline width="320"></video>
+https://github.com/user-attachments/assets/384059f5-45af-4d04-b385-7c514f61ef90
 
 - 헤더 햄버거 메뉴
 - 빠르게 추천받기 팝업 모바일에서도 사용
@@ -136,7 +137,7 @@ docker compose up -d --build
 ```bash
 docker compose up -d postgres redis
 cd backend
-./gradlew bootRun
+INGREDIENT_IMPORT_ENABLED=true DISH_IMPORT_ENABLED=true ./gradlew bootRun
 ```
 
 ```bash
@@ -153,7 +154,7 @@ npm run dev
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
 
-- `.env`에 `DOMAIN` 작성
+- `.env`에 `DOMAIN`, `JWT_SECRET`, `SPRING_MAIL_*` 작성
 - HTTPS 인증서는 서버의 `/etc/letsencrypt`에 발급
 
 </details>
@@ -192,7 +193,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 | 구분 | 내용 |
 | --- | --- |
-| Backend | - 요리 956개를 규칙 기반으로 조합해 영양 기준에 맞는 식단 후보 구성<br>- AI가 후보 3개 선택과 이름 작성, 실패하면 규칙 후보로 대체<br>- 재료, 저장 식단, 장보기 목록 REST API 24개<br>- JWT Access/Refresh 토큰 인증, 이메일 인증번호 가입과 비밀번호 재설정<br>- 인증번호, 토큰, 호출 제한 관리<br>- 스키마 버전 관리, DB 포함 통합 테스트, 빌드와 테스트 자동 실행 |
+| Backend | - 요리 956개를 규칙 기반으로 조합해 영양 기준에 맞는 식단 후보 구성<br>- AI가 후보 3개 선택과 이름 작성, 실패하면 규칙 후보로 대체<br>- 회원, 재료, 식단, 장보기 REST API 24개<br>- JWT Access/Refresh 토큰 인증, 이메일 인증번호 가입과 비밀번호 재설정<br>- 인증번호, 토큰, 호출 제한 관리<br>- 스키마 버전 관리, DB 포함 통합 테스트, 빌드와 테스트 자동 실행 |
 | Frontend | - 메인, 로그인, 회원가입, 비밀번호 찾기 화면<br>- 식단 추천 3단계 입력, 후보와 상세, 장보기 목록<br>- 내 식단, 마이페이지<br>- 서버 상태 관리, 반응형 레이아웃 |
 
 <br>
@@ -214,8 +215,8 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 | 2026.10.01~10.09 | 백엔드 시작, 로그인, 재료, 식단 추천, 영양 검증, 마이페이지, 식단 저장 API 구현 |
 | 2026.10.10~10.17 | 호출 제한, 오류 응답 통일, 보안 점검, 통합 테스트, CI 구성 |
 | 2026.11.05~11.10 | 요리 사진, 랜덤 식단 조회, 비회원 식단 추천 등 추가 개발 |
-| 2026.11.11~11.14 | 프론트엔드 시작, 메인, 로그인, 회원가입 화면 구현 |
-| 2026.11.14~11.20 | 요리 조합 방식으로 전환, 장보기, 이메일 인증, 전체 화면 구현, 모바일 대응, Swagger와 배포 |
+| 2026.11.11~11.15 | 프론트엔드 시작, 메인, 로그인, 회원가입, 비밀번호 찾기 화면 구현 |
+| 2026.11.16~11.25 | 요리 조합 방식으로 전환, 장보기, 이메일 인증, 전체 화면 구현, 모바일 대응, Swagger와 배포 |
 
 <br>
 
